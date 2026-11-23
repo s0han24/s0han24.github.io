@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sohan Thummala</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d0d0f;
+      --bg2: #131316;
+      --border: #222228;
+      --muted: #444450;
+      --subtle: #6b6b7a;
+      --body: #b0b0bf;
+      --heading: #e8e8f0;
+      --accent: #7f8cff;
+      --accent2: #c084fc;
+      --gap: 2rem;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--body);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      font-size: 1rem;
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13, 13, 15, .85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 var(--gap);
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      height: 52px;
+    }
+
+    .nav-brand {
+      font-family: 'DM Mono', monospace;
+      font-size: .8rem;
+      color: var(--heading);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-brand:hover {
+      text-decoration: none;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      margin-left: auto;
+    }
+
+    .nav-links a {
+      font-size: .78rem;
+      font-family: 'DM Mono', monospace;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--subtle);
+      transition: color .15s;
+    }
+
+    .nav-links a:hover {
+      color: var(--heading);
+      text-decoration: none;
+    }
+
+    /* ── LAYOUT ── */
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 var(--gap) 6rem;
+    }
+
+    section {
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-child {
+      border-bottom: none;
+    }
+
+    h2.section-title {
+      font-family: 'DM Mono', monospace;
+      font-size: .72rem;
+      font-weight: 400;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── HERO ── */
+    #about {
+      padding-top: 5rem;
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .hero-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.4rem, 6vw, 3.6rem);
+      line-height: 1.1;
+      color: var(--heading);
+      letter-spacing: -.02em;
+      margin-bottom: .4rem;
+    }
+
+    .hero-title {
+      font-family: 'DM Mono', monospace;
+      font-size: .85rem;
+      font-weight: 300;
+      color: var(--accent);
+      letter-spacing: .06em;
+      margin-bottom: .2rem;
+    }
+
+    .hero-org {
+      font-size: .85rem;
+      color: var(--subtle);
+      margin-bottom: 1.8rem;
+    }
+
+    .bio {
+      font-size: .97rem;
+      color: var(--body);
+    }
+
+    .bio p+p {
+      margin-top: 1rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.8rem;
+      flex-wrap: wrap;
+    }
+
+    .social-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: .72rem;
+      letter-spacing: .05em;
+      color: var(--subtle);
+      border: 1px solid var(--border);
+      padding: .3rem .75rem;
+      border-radius: 2px;
+      transition: color .15s, border-color .15s;
+    }
+
+    .social-links a:hover {
+      color: var(--heading);
+      border-color: var(--muted);
+      text-decoration: none;
+    }
+
+    /* sidebar */
+    .sidebar {}
+
+    .sidebar-block {
+      margin-bottom: 2.5rem;
+    }
+
+    .sidebar-label {
+      font-family: 'DM Mono', monospace;
+      font-size: .68rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: .8rem;
+    }
+
+    .sidebar ul {
+      list-style: none;
+    }
+
+    .sidebar ul li {
+      font-size: .88rem;
+      color: var(--body);
+      padding: .2rem 0;
+      padding-left: .9rem;
+      position: relative;
+    }
+
+    .sidebar ul li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--muted);
+      font-size: .7rem;
+    }
+
+    .edu-item {
+      margin-bottom: 1rem;
+    }
+
+    .edu-degree {
+      font-size: .88rem;
+      color: var(--body);
+    }
+
+    .edu-meta {
+      font-family: 'DM Mono', monospace;
+      font-size: .72rem;
+      color: var(--subtle);
+      margin-top: .1rem;
+    }
+
+    /* ── POSTS ── */
+    .post-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .post-item {}
+
+    .post-meta {
+      font-family: 'DM Mono', monospace;
+      font-size: .7rem;
+      color: var(--muted);
+      letter-spacing: .04em;
+      margin-bottom: .4rem;
+    }
+
+    .post-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.25rem;
+      color: var(--heading);
+      margin-bottom: .5rem;
+      line-height: 1.3;
+    }
+
+    .post-title a {
+      color: inherit;
+    }
+
+    .post-title a:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .post-excerpt {
+      font-size: .9rem;
+      color: var(--subtle);
+      line-height: 1.65;
+    }
+
+    .read-more {
+      display: inline-block;
+      margin-top: .6rem;
+      font-family: 'DM Mono', monospace;
+      font-size: .7rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .read-more:hover {
+      text-decoration: underline;
+    }
+
+    /* ── PROJECTS ── */
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      background: var(--bg2);
+      transition: border-color .2s;
+    }
+
+    .project-card:hover {
+      border-color: var(--muted);
+    }
+
+    .project-card h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.05rem;
+      color: var(--heading);
+      margin-bottom: .5rem;
+      line-height: 1.3;
+    }
+
+    .project-card h3 a {
+      color: inherit;
+    }
+
+    .project-card h3 a:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .project-card p {
+      font-size: .85rem;
+      color: var(--subtle);
+      line-height: 1.6;
+    }
+
+    .project-tag {
+      display: inline-block;
+      margin-top: .75rem;
+      font-family: 'DM Mono', monospace;
+      font-size: .65rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      border: 1px solid rgba(192, 132, 252, .2);
+      padding: .15rem .5rem;
+    }
+
+    .simple-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+    }
+
+    .simple-list li {
+      font-size: .92rem;
+      color: var(--body);
+      border-left: 2px solid var(--border);
+      padding-left: 1rem;
+      line-height: 1.5;
+    }
+
+    .simple-list li .item-year {
+      font-family: 'DM Mono', monospace;
+      font-size: .72rem;
+      color: var(--muted);
+      display: block;
+      margin-bottom: .1rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 2rem var(--gap);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer p {
+      font-family: 'DM Mono', monospace;
+      font-size: .7rem;
+      color: var(--muted);
+      letter-spacing: .04em;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      #about {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#about" class="nav-brand">Sohan Thummala</a>
+      <ul class="nav-links">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="/files/cv.pdf">CV</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ── ABOUT ── -->
+    <section id="about">
+      <div class="hero-left">
+        <!-- <p class="hero-title">Software Engineer</p> -->
+        <h1 class="hero-name">Sohan Thummala</h1>
+        <p class="hero-org">IIIT Hyderabad</p>
+
+        <div class="bio">
+          <p>
+            I'm interested in how systems behave when assumptions break. From distribution shifts in machine learning to
+            the sim-to-real gap in reinforcement learning. I am particularly drawn to problems that seek robustness
+            under uncertainty claims of provable guarantees under such conditions.
+          </p>
+          <p>
+            Outside of that, I enjoy reading about mathematical abstractions and theory far outside my area of
+            expertise,
+            and I have a soft spot for theory that has yet to find a practical application. Some of my favorite topics
+            include combinatorial game theory, and results in graph theory, particularly those that are counterintuitive
+            and have seemingly no practical application. An older side project of mine is a set of experiments in RL and
+            planning algorithms for the game of Nim, which you can find on my GitHub.
+          </p>
+        </div>
+
+        <div class="social-links">
+          <a href="mailto:sohanthummala@gmail.com">Email</a>
+          <a href="https://github.com/s0han24" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com/in/sohan-thummala-7409b2286" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://twitter.com/s0han24" target="_blank" rel="noopener">Twitter</a>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <div class="sidebar-block">
+          <p class="sidebar-label">Interests</p>
+          <ul>
+            <li>Machine Learning</li>
+            <li>Multi-agent Systems</li>
+            <li>Reinforcement Learning</li>
+          </ul>
+        </div>
+
+        <div class="sidebar-block">
+          <p class="sidebar-label">Education</p>
+
+          <div class="edu-item">
+            <p class="edu-degree">B.Tech in Computer Science</p>
+            <p class="edu-meta">2023 — Present · IIIT Hyderabad</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ── POSTS ──
+    <section id="posts">
+      <h2 class="section-title">Blog Posts</h2>
+      <div class="post-list">
+
+        <article class="post-item">
+          <p class="post-meta">Jan 15, 2024 &nbsp;·&nbsp; 12 min read</p>
+          <h3 class="post-title"><a href="/post/your-post-title/">Your Post Title Here</a></h3>
+          <p class="post-excerpt">
+            A one or two sentence description of what the post is about. Make it interesting
+            enough that someone wants to keep reading.
+          </p>
+          <a class="read-more" href="/post/your-post-title/">Continue reading →</a>
+        </article>
+
+        <article class="post-item">
+          <p class="post-meta">Sep 3, 2023 &nbsp;·&nbsp; 8 min read</p>
+          <h3 class="post-title"><a href="/post/another-post/">Another Post Title</a></h3>
+          <p class="post-excerpt">
+            Short description of the second post. What problem does it address?
+            What will the reader walk away knowing?
+          </p>
+          <a class="read-more" href="/post/another-post/">Continue reading →</a>
+        </article>
+
+        <article class="post-item">
+          <p class="post-meta">Mar 22, 2023 &nbsp;·&nbsp; 6 min read</p>
+          <h3 class="post-title"><a href="/post/third-post/">A Third Post</a></h3>
+          <p class="post-excerpt">
+            One more entry in the list. Even a short teaser is enough to hook the reader
+            and get them to click through.
+          </p>
+          <a class="read-more" href="/post/third-post/">Continue reading →</a>
+        </article>
+
+      </div>
+    </section> -->
+
+    <!-- ── GITHUB ACTIVITY ── -->
+    <!-- <section id="activity">
+      <h2 class="section-title">Activity</h2>
+      <div class="github-activity">
+        <div class="github-calendar">
+          <img src="https://ghchart.rshah.org/2d6a4f/s0han24" alt="GitHub contribution calendar" loading="lazy">
+        </div>
+        <p class="github-note">
+          GitHub contributions via <a href="https://ghchart.rshah.org" target="_blank"
+            rel="noopener">ghchart.rshah.org</a> · updates daily
+        </p>
+      </div>
+    </section> -->
+
+
+
+    <!-- ── PROJECTS ── -->
+    <section id="projects">
+      <h2 class="section-title">Projects</h2>
+      <div class="project-grid">
+
+        <div class="project-card">
+          <h3><a href="papers/semi-markov-two-sample-itw.pdf" target="_blank" rel="noopener">Two-Sample Tests for
+              Semi-Markov Processes: A Renewal Theoretic Approach</a></h3>
+          <p>A non-parametric test for whether two semi-Markov processes, each seen as a single trajectory, share
+            the same dynamics. Splitting trajectories into regenerative cycles gives i.i.d. hitting times, which are
+            compared with MMD tests. With Tejas Bodas. Submitted to IEEE ITW; under review.</p>
+          <span class="project-tag">Under Review</span><span class="project-tag">Statistics</span>
+        </div>
+
+        <div class="project-card">
+          <h3><a href="https://github.com/s0han24/pairs_trading_math_for_finance_project" target="_blank"
+              rel="noopener">Pairs Trading on NIFTY100</a></h3>
+          <p>A statistical arbitrage pipeline: correlation filtering, then Engle-Granger or Johansen cointegration
+            tests to pick pairs, with walk-forward backtests comparing moving-average and Ornstein-Uhlenbeck z-scores.
+          </p>
+          <span class="project-tag">Quant Finance</span>
+        </div>
+
+        <div class="project-card">
+          <h3><a href="https://github.com/s0han24/tabular_rl_methods" target="_blank" rel="noopener">Tabular RL
+              Methods</a></h3>
+          <p>Dynamic programming, Monte Carlo and TD methods (Q-learning, SARSA, SARSA(λ)) tested on problems
+            with known optimal policies, the machine replacement MDP and the game of Nim, to compare learned
+            policies with the true ones.</p>
+          <span class="project-tag">Reinforcement Learning</span><span class="project-tag">Stochastic Control</span>
+        </div>
+
+        <div class="project-card">
+          <h3><a href="https://github.com/s0han24/transformer-from-scratch" target="_blank" rel="noopener">Transformer
+              from Scratch</a></h3>
+          <p>An encoder-decoder transformer in PyTorch for Finnish→English translation, with BPE tokenizers,
+            sinusoidal vs. RoPE positional embeddings, and greedy, beam search and top-k decoding.</p>
+          <span class="project-tag">Deep Learning</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── EXPERIENCE ── -->
+    <section id="experience">
+      <h2 class="section-title">Experience</h2>
+      <ul class="simple-list">
+        <li>
+          <span class="item-year">Aug 2026 - Present</span>
+          Teaching Assistant - EC5.406: Signal Detection and Estimation Theory, IIIT Hyderabad
+        </li>
+        <li>
+          <span class="item-year">May 2026 - Aug 2026</span>
+          Applied Science Intern - Central Machine Learning, Amazon
+        </li>
+        <li>
+          <span class="item-year">Monsoon 2024</span>
+          Teaching Assistant — MA6.101: Probability and Statistics, IIIT Hyderabad
+        </li>
+        <li>
+          <span class="item-year">May 2024 - July 2024</span>
+          Software Developer Intern - UrjaLinks, IISc Bengaluru
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+</body>
+
+</html>
