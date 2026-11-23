@@ -363,6 +363,59 @@
       padding: .15rem .5rem;
     }
 
+    /* ── RESEARCH ── */
+    .pub-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .pub-list li {
+      border-left: 2px solid var(--border);
+      padding-left: 1rem;
+      line-height: 1.5;
+    }
+
+    .pub-list span {
+      display: block;
+    }
+
+    .pub-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.05rem;
+      color: var(--heading);
+    }
+
+    .pub-title:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .pub-authors {
+      font-size: .88rem;
+      color: var(--body);
+    }
+
+    .pub-authors strong {
+      color: var(--heading);
+      font-weight: 600;
+    }
+
+    .pub-venue {
+      font-size: .85rem;
+      font-style: italic;
+      color: var(--subtle);
+    }
+
+    .pub-links {
+      margin-top: .3rem;
+      font-family: 'DM Mono', monospace;
+      font-size: .7rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
     .simple-list {
       list-style: none;
       display: flex;
@@ -428,6 +481,7 @@
     <div class="nav-inner">
       <a href="#about" class="nav-brand">Sohan Thummala</a>
       <ul class="nav-links">
+        <li><a href="#research">Research</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="/files/cv.pdf">CV</a></li>
@@ -543,19 +597,25 @@
 
 
 
+    <!-- ── RESEARCH ── -->
+    <section id="research">
+      <h2 class="section-title">Research</h2>
+      <ul class="pub-list">
+        <li>
+          <a class="pub-title" href="papers/semi-markov-two-sample-itw.pdf" target="_blank" rel="noopener">Two-Sample
+            Tests for Semi-Markov Processes: A Renewal Theoretic Approach</a>
+          <span class="pub-authors"><strong>Sohan Thummala</strong>, Tejas Bodas</span>
+          <span class="pub-venue">Submitted to the IEEE Information Theory Workshop (ITW), under review</span>
+          <span class="pub-links"><a href="papers/semi-markov-two-sample-itw.pdf" target="_blank"
+              rel="noopener">PDF</a></span>
+        </li>
+      </ul>
+    </section>
+
     <!-- ── PROJECTS ── -->
     <section id="projects">
       <h2 class="section-title">Projects</h2>
       <div class="project-grid">
-
-        <div class="project-card">
-          <h3><a href="papers/semi-markov-two-sample-itw.pdf" target="_blank" rel="noopener">Two-Sample Tests for
-              Semi-Markov Processes: A Renewal Theoretic Approach</a></h3>
-          <p>A non-parametric test for whether two semi-Markov processes, each seen as a single trajectory, share
-            the same dynamics. Splitting trajectories into regenerative cycles gives i.i.d. hitting times, which are
-            compared with MMD tests. With Tejas Bodas. Submitted to IEEE ITW; under review.</p>
-          <span class="project-tag">Under Review</span><span class="project-tag">Statistics</span>
-        </div>
 
         <div class="project-card">
           <h3><a href="https://github.com/s0han24/pairs_trading_math_for_finance_project" target="_blank"
